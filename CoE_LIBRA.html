@@ -20,11 +20,12 @@
 
     <style>
 
+        
         body{
             background-color: black;
 
         }
-
+        
         *{
         margin: 0;
         padding: 0;
@@ -54,6 +55,8 @@ font-style: normal;
             background-image:url(image/killting_minisize.webp);
             background-size: 100%;
             background-repeat: repeat-y;
+
+            
             
             
         }
@@ -129,12 +132,12 @@ font-style: normal;
 }
 
 .ryo_top_logo img:first-child{
-    width: 23%;
+    width: 10%;
 }
 
 .ryo_top_logo img:last-child{
-    width: 50%;
-    height: 30%;
+    width: 26%;
+    height: 15%;
     margin-bottom: -5%;
 }
 
@@ -157,7 +160,7 @@ font-style: normal;
 
 
 .student_list{
-    background-image: url(image/background_green.webp);
+    background-image: url(image/background_blue.webp);
     background-size: 100%;
 }
 
@@ -205,7 +208,7 @@ font-style: normal;
 }
 
 .king p{
-    background-color: #6BA520;
+    background-color: #006CE2;
     font-size: 3vw;
     padding: 0.2vw 0;
 }
@@ -225,17 +228,17 @@ font-style: normal;
 }
 
 .chara:nth-child(3n + 2) {
-  transform: translateY(30%);
+  transform: translateY(25%);
 }
 
 .chara{
     text-align: center;
     position: relative;
-    margin-top: 10%;
+    margin-top: 8%;
 }
 
 .chara p{
-    background-color: #6BA520;
+    background-color: #006CE2;
     font-size: 3.125vw;
     padding: 0.2vw 0;
 
@@ -257,15 +260,6 @@ font-style: normal;
     transition: opacity .5s;
     transition-delay: 0s;
 }
-
-        .chara:last-child:nth-child(3n + 2) {
-  grid-column: 3;
-}
-
-.chara:last-child:nth-child(3n + 2) {
-  transform: translateY(0);
-}
-
 
 .chara .ura {
     position: absolute;
@@ -405,6 +399,8 @@ footer{
 .top_button {
     width: 100px;
 }
+
+
 footer {
     height:300px;
 }
@@ -412,7 +408,50 @@ footer {
 
 }
 
+.loading {
+    position: fixed;
+    inset: 0;
+    background-color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.loading.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loading-images {
+    position: relative;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+}
+.loading-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+.loading-img.is-active {
+    opacity: 1;
+}
 
+.main-content {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.main-content.is-show {
+    opacity: 1;
+}
 
 /*----------------------------- メディアクエリおわり---------------------------------- */
 /*----------------------------- メディアクエリおわり---------------------------------- */
@@ -429,7 +468,7 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(114, 148, 82, 0.7);
+    background-color: rgba(82, 108, 148, 0.7);
 
     justify-content: center;
     align-items: center;
@@ -490,50 +529,6 @@ footer {
 .king_chara img {
     cursor: pointer;
 }
-.loading {
-    position: fixed;
-    inset: 0;
-    background-color: #000000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.8s ease, visibility 0.8s ease;
-}
-.loading.is-done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-.loading-images {
-    position: relative;
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    aspect-ratio: 1 / 1;
-}
-.loading-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-}
-.loading-img.is-active {
-    opacity: 1;
-}
-
-.main-content {
-    opacity: 0;
-    transition: opacity 0.8s ease;
-}
-.main-content.is-show {
-    opacity: 1;
-}
 
     </style>
 </head>
@@ -547,6 +542,8 @@ footer {
             </div>
         
         <div id="main-content" class="main-content">
+        
+        
 
                 <div class="pc">
                         <div class="nav">
@@ -590,8 +587,8 @@ footer {
         
 
 <div class="side">
-    <img src="image/yoko_green.webp" width="63" height="198" alt="side_green"> 
-    <img src="image/yoko_green.webp" width="63" height="198" alt="side_green"> 
+    <img src="image/yoko_blue.webp" width="63" height="198" alt="side_blue"> 
+    <img src="image/yoko_blue.webp" width="63" height="198" alt="side_blue"> 
 </div>
 
 
@@ -615,17 +612,17 @@ footer {
 
 <div class="ryo_top">
     <div class="ryo_top_logo">
-        <img src="image/nikameka_green_logo_shadow.webp" width="312" height="312" alt="ryo_logo">
-        <img src="image/nikameka_logo_shadow.webp" width="582" height="231" alt="ryo_name">
+        <img src="image/libra_blue_logo_shadow.webp" width="312" height="312" alt="ryo_logo">
+        <img src="image/libra_logo_shadow.webp" width="582" height="231" alt="ryo_name">
     </div>
-    <p>魔法と技術、そして人の手によって<br>
-            生み出される「技巧」を尊ぶ寮。<br>
-            想像を現実へと変えるための、<br>
-            手と知恵による技術で<br>
-            世界に形に与えるのが彼らの流儀である。<br>
+    <p>知識と探究心を何よりも尊ぶ、学術の寮。<br>
+            寮生たちが探求する分野はそれぞれだが、<br>
+            共通しているのは<br>
+            「知らないものを、そのままにしない」<br>
+            という強い好奇心である。
             </p>
 
-    <img class="ryo_top_logo_line" src="image/nikameka_icon_line.webp" width="474" height="630" alt="LIBRA_icon_line">
+    <img class="ryo_top_logo_line" src="image/libra_icon_line.webp" width="474" height="630" alt="LIBRA_icon_line">
 </div>
 
 
@@ -636,104 +633,140 @@ footer {
 <div class="king">
 
     <div class="king_chara">
-        <img src="image/card/F44_3x.webp" alt="F44">
-        <img class="ura" src="image/card/F44-ura_3x.webp" alt="F44-ura">
-        <p>ウィンクルム</p>
+        <img src="image/card/F18_3x.webp" alt="F18">
+        <img class="ura" src="image/card/F18-ura_3x.webp" alt="F18-ura">
+        <p>ソドリョン</p>
     </div>
 
     <div class="king_chara">
-        <img src="image/card/F45_3x.webp" alt="F45">
-        <img class="ura" src="image/card/F45-ura_3x.webp" alt="F45-ura">
-        <p>ンゾーラ・ファルゴー</p>
+        <img src="image/card/F19_3x.webp" alt="F19">
+        <img class="ura" src="image/card/F19-ura_3x.webp" alt="F19-ura">
+        <p>ゼド・サルヴィライト</p>
     </div>
 
 </div>
 
 <div class="chara_list">
+
         <div class="chara">
-                <img src="image/card/F46_3x.webp" width="133" height="272" alt="F46">
-                <img class="ura" src="image/card/F46-ura_3x.webp" width="133" height="272" alt="F46-ura">
-                <p>ギフト</p>
+                <img src="image/card/F20_3x.webp" width="133" height="272" alt="F20">
+                <img class="ura" src="image/card/F20-ura_3x.webp" width="133" height="272" alt="F20-ura">
+                <p><span class="en">Sei</span></p>
             </div>
             <div class="chara">
-                <img src="image/card/F47_3x.webp" width="133" height="272" alt="F47">
-                <img class="ura" src="image/card/F47-ura_3x.webp" width="133" height="272" alt="F47-ura">
-                <p>スズ</p>
+                <img src="image/card/F21_3x.webp" width="133" height="272" alt="F21">
+                <img class="ura" src="image/card/F21-ura_3x.webp" width="133" height="272" alt="F21-ura">
+                <p>エレメ・エルベール</p>
             </div>
             <div class="chara">
-                <img src="image/card/F48_3x.webp" width="133" height="272" alt="F48">
-                <img class="ura" src="image/card/F48-ura_3x.webp" width="133" height="272" alt="F48-ura">
-                <p>レイ</p>
+                <img src="image/card/F22_3x.webp" width="133" height="272" alt="F22">
+                <img class="ura" src="image/card/F22-ura_3x.webp" width="133" height="272" alt="F22-ura">
+                <p>カイビス</p>
             </div>
             <div class="chara">
-                <img src="image/card/F49_3x.webp" width="133" height="272" alt="F49">
-                <img class="ura" src="image/card/F49-ura_3x.webp" width="133" height="272" alt="F49-ura">
-                <p><span class="en">NAO</span></p>
+                <img src="image/card/F23_3x.webp" width="133" height="272" alt="F23">
+                <img class="ura" src="image/card/F23-ura_3x.webp" width="133" height="272" alt="F23-ura">
+                <p>アムリ・グリマルキン</p>
             </div>
             <div class="chara">
-                <img src="image/card/F50_3x.webp" width="133" height="272" alt="F50">
-                <img class="ura" src="image/card/F50-ura_3x.webp" width="133" height="272" alt="F50-ura">
-                <p>箱宮まよゐ</p>
+                <img src="image/card/F24_3x.webp" width="133" height="272" alt="F24">
+                <img class="ura" src="image/card/F24-ura_3x.webp" width="133" height="272" alt="F24-ura">
+                <p>アイリーン</p>
             </div>
             <div class="chara">
-                <img src="image/card/F51_3x.webp" width="133" height="272" alt="F51">
-                <img class="ura" src="image/card/F51-ura_3x.webp" width="133" height="272" alt="F51-ura">
-                <p>ハナ</p>
+                <img src="image/card/F25_3x.webp" width="133" height="272" alt="F25">
+                <img class="ura" src="image/card/F25-ura_3x.webp" width="133" height="272" alt="F25-ura">
+                <p>ルシエル</p>
             </div>
             <div class="chara">
-                <img src="image/card/F52_3x.webp" width="133" height="272" alt="F52">
-                <img class="ura" src="image/card/F52-ura_3x.webp" width="133" height="272" alt="F52-ura">
-                <p>セス・レマテ</p>
+                <img src="image/card/F26_3x.webp" width="133" height="272" alt="F26">
+                <img class="ura" src="image/card/F26-ura_3x.webp" width="133" height="272" alt="F26-ura">
+                <p>有合修鉾</p>
             </div>
             <div class="chara">
-                <img src="image/card/F53_3x.webp" width="133" height="272" alt="F53">
-                <img class="ura" src="image/card/F53-ura_3x.webp" width="133" height="272" alt="F53-ura">
-                <p>幻間なはて</p>
+                <img src="image/card/F27_3x.webp" width="133" height="272" alt="F27">
+                <img class="ura" src="image/card/F27-ura_3x.webp" width="133" height="272" alt="F27-ura">
+                <p><span class="en">Leo Mirage</span></p>
             </div>
             <div class="chara">
-                <img src="image/card/F54_3x.webp" width="133" height="272" alt="F54">
-                <img class="ura" src="image/card/F54-ura_3x.webp" width="133" height="272" alt="F54-ura">
-                <p>オートマ・カイリ</p>
+                <img src="image/card/F28_3x.webp" width="133" height="272" alt="F28">
+                <img class="ura" src="image/card/F28-ura_3x.webp" width="133" height="272" alt="F28-ura">
+                <p>たお</p>
             </div>
             <div class="chara">
-                <img src="image/card/F55_3x.webp" width="133" height="272" alt="F55">
-                <img class="ura" src="image/card/F55-ura_3x.webp" width="133" height="272" alt="F55-ura">
-                <p>クレア</p>
+                <img src="image/card/F29_3x.webp" width="133" height="272" alt="F29">
+                <img class="ura" src="image/card/F29-ura_3x.webp" width="133" height="272" alt="F29-ura">
+                <p>ユナラロ</p>
             </div>
             <div class="chara">
-                <img src="image/card/F56_3x.webp" width="133" height="272" alt="F56">
-                <img class="ura" src="image/card/F56-ura_3x.webp" width="133" height="272" alt="F56-ura">
-                <p>レベン・エルディ</p>
+                <img src="image/card/F30_3x.webp" width="133" height="272" alt="F30">
+                <img class="ura" src="image/card/F30-ura_3x.webp" width="133" height="272" alt="F30-ura">
+                <p>イリス</p>
             </div>
             <div class="chara">
-                <img src="image/card/F57_3x.webp" width="133" height="272" alt="F57">
-                <img class="ura" src="image/card/F57-ura_3x.webp" width="133" height="272" alt="F57-ura">
-                <p>クアン</p>
+                <img src="image/card/F31_3x.webp" width="133" height="272" alt="F31">
+                <img class="ura" src="image/card/F31-ura_3x.webp" width="133" height="272" alt="F31-ura">
+                <p>ネフェル・ヘイゼル</p>
             </div>
             <div class="chara">
-                <img src="image/card/F58_3x.webp" width="133" height="272" alt="F58">
-                <img class="ura" src="image/card/F58-ura_3x.webp" width="133" height="272" alt="F58-ura">
-                <p>レオール・カ・メーン</p>
+                <img src="image/card/F32_3x.webp" width="133" height="272" alt="F32">
+                <img class="ura" src="image/card/F32-ura_3x.webp" width="133" height="272" alt="F32-ura">
+                <p>カスティ・タース</p>
             </div>
             <div class="chara">
-                <img src="image/card/F59_3x.webp" width="133" height="272" alt="F59">
-                <img class="ura" src="image/card/F59-ura_3x.webp" width="133" height="272" alt="F59-ura">
-                <p>カイル・ルミドット</p>
+                <img src="image/card/F33_3x.webp" width="133" height="272" alt="F33">
+                <img class="ura" src="image/card/F33-ura_3x.webp" width="133" height="272" alt="F33-ura">
+                <p>綾茂草子</p>
             </div>
             <div class="chara">
-                <img src="image/card/F60_3x.webp" width="133" height="272" alt="F60">
-                <img class="ura" src="image/card/F60-ura_3x.webp" width="133" height="272" alt="F60-ura">
-                <p><span class="en">Pomp Explosion</span></p>
+                <img src="image/card/F34_3x.webp" width="133" height="272" alt="F34">
+                <img class="ura" src="image/card/F34-ura_3x.webp" width="133" height="272" alt="F34-ura">
+                <p>ドルタ・ラーラ</p>
             </div>
             <div class="chara">
-                <img src="image/card/F61_3x.webp" width="133" height="272" alt="F61">
-                <img class="ura" src="image/card/F61-ura_3x.webp" width="133" height="272" alt="F61-ura">
-                <p>アビー・グリーン</p>
+                <img src="image/card/F35_3x.webp" width="133" height="272" alt="F35">
+                <img class="ura" src="image/card/F35-ura_3x.webp" width="133" height="272" alt="F35-ura">
+                <p>魔魅夜ロナ</p>
             </div>
             <div class="chara">
-                <img src="image/card/F62_3x.webp" width="133" height="272" alt="F62">
-                <img class="ura" src="image/card/F62-ura_3x.webp" width="133" height="272" alt="F62-ura">
-                <p>ひやむぎ</p>
+                <img src="image/card/F36_3x.webp" width="133" height="272" alt="F36">
+                <img class="ura" src="image/card/F36-ura_3x.webp" width="133" height="272" alt="F36-ura">
+                <p>チバチハラ</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F37_3x.webp" width="133" height="272" alt="F37">
+                <img class="ura" src="image/card/F37-ura_3x.webp" width="133" height="272" alt="F37-ura">
+                <p>カルマ</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F38_3x.webp" width="133" height="272" alt="F38">
+                <img class="ura" src="image/card/F38-ura_3x.webp" width="133" height="272" alt="F38-ura">
+                <p>ローア</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F39_3x.webp" width="133" height="272" alt="F39">
+                <img class="ura" src="image/card/F39-ura_3x.webp" width="133" height="272" alt="F39-ura">
+                <p>無名</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F40_3x.webp" width="133" height="272" alt="F40">
+                <img class="ura" src="image/card/F40-ura_3x.webp" width="133" height="272" alt="F40-ura">
+                <p>リズミ・ヴァレン</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F41_3x.webp" width="133" height="272" alt="F41">
+                <img class="ura" src="image/card/F41-ura_3x.webp" width="133" height="272" alt="F41-ura">
+                <p>メイ・スケイプ</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F42_3x.webp" width="133" height="272" alt="F42">
+                <img class="ura" src="image/card/F42-ura_3x.webp" width="133" height="272" alt="F42-ura">
+                <p>ラジット・ヘヴンツ</p>
+            </div>
+            <div class="chara">
+                <img src="image/card/F43_3x.webp" width="133" height="272" alt="F43">
+                <img class="ura" src="image/card/F43-ura_3x.webp" width="133" height="272" alt="F43-ura">
+                <p>トワレ</p>
             </div>
 
 </div>
@@ -773,6 +806,7 @@ footer {
     
     </main>
 
+
 </div>
 
 <script src="js/aos/aos.js"></script>
@@ -801,8 +835,6 @@ window.addEventListener("load", () => {
     }, 1500);
 });
 </script>
-
-
 </body>
 
 <script>
