@@ -26,7 +26,7 @@
 
         }
         
-        *{
+        main  *{
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -100,7 +100,7 @@ font-style: normal;
     justify-content: center;
     text-align: center;
 
-    padding-top: 25%;
+    padding-top: 8%;
     
 }
 
@@ -245,6 +245,7 @@ font-style: normal;
 
 .en {
     letter-spacing: 0;
+    box-shadow:none;
 }
 
 
@@ -341,9 +342,14 @@ footer{
 
         @media screen and (min-width:769px) {
 
-    main{
+main{
         width: 500px;
         margin: 0 auto;
+        position: relative; 
+    }
+
+    .side{
+        position: relative; 
     }
 
     .side img:first-child {
@@ -391,8 +397,14 @@ footer{
 .top_button {
     width: 100px;
 }
+footer {
+    height:300px;
+}
+
 
 }
+
+
 
 /*----------------------------- メディアクエリおわり---------------------------------- */
 /*----------------------------- メディアクエリおわり---------------------------------- */
@@ -471,27 +483,107 @@ footer{
     cursor: pointer;
 }
 
+.loading {
+    position: fixed;
+    inset: 0;
+    background-color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.loading.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.loading-images {
+    position: relative;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+}
+.loading-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+.loading-img.is-active {
+    opacity: 1;
+}
+
+.main-content {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.main-content.is-show {
+    opacity: 1;
+}
+
     </style>
 </head>
 <body>
 
-<div class="pc">
-<div class="nav">
-        <nav data-aos="fade-right" data-aos-delay="2900" data-aos-duration="2000" class="side_menu">
-            <ul>
-                <li><a class="hover" href="#school"><img src="image/humburger_school_info_before.webp" style="width:150px; height: auto;" alt=""></a></li>
-                <li><a class="hover" href="#dorm"><img src="image/hamburger_dorm_info_before.webp" style="width:120px; height: auto;" alt=""></a></li>
-                <li><img src="image/hamburger_student_info.webp" style="width:150px; height: auto;" alt=""></li>
-                <li><a class="hover" href="CoE_FRAVE.html"><img src="image/hamburger_student_frave_before.webp" style="width:150px; height: auto;" alt=""></a></li>
-                <li><a class="hover" href="CoE_LIBRA.html"><img src="image/hamburger_student_libra_before.webp" style="width:145px; height: auto;" alt=""></a></li>
-                <li><a class="hover" href="CoE_NIKAMEKA.html"><img src="image/hamburger_student_nikameka_before.webp" style="width:149px; height: auto;" alt=""></a></li>
-            </ul>
-            <img class="hum_me" src="image/hamburger_object.webp" style="width: 200px; height: auto">
-        </nav>
+    <div id="loading" class="loading">
+        <div class="loading-images">
+            <img src="image/loading_before.webp" alt="" class="loading-img is-active" id="loading-img-1">
+            <img src="image/loading_after.webp" alt="" class="loading-img" id="loading-img-2">
+        </div>
     </div>
-</div>
+
+<div id="main-content" class="main-content">
+
+
+        <div class="pc">
+                <div class="nav"> <!-- PC表示時のサイドメニュー -->
+                    <nav data-aos="fade-right" data-aos-delay="2900" data-aos-duration="2000" class="side_menu">
+                        <ul>
+                            <li><a class="hover" href="index.html#school"><img src="image/humburger_school_info_before.webp" style="width:150px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="index.html#dorm"><img src="image/hamburger_dorm_info_before.webp" style="width:120px; height: auto;" alt=""></a></li>
+                            <li><img src="image/hamburger_student_info.webp" style="width:150px; height: auto;" alt=""></li>
+                            <li><a class="hover" href="CoE_FRAVE.html"><img src="image/hamburger_student_frave_before.webp" style="width:150px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="CoE_LIBRA.html"><img src="image/hamburger_student_libra_before.webp" style="width:145px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="CoE_NIKAMEKA.html"><img src="image/hamburger_student_nikameka_before.webp" style="width:149px; height: auto;" alt=""></a></li>
+                        </ul>
+                        <img class="hum_me" src="image/hamburger_object.webp" style="width: 200px; height: auto">
+                    </nav>
+                </div>
+                
 
     <main>
+
+
+            <header>
+                    <img src="image/header_rogo_text.webp" style="width:37%; height: auto;" alt="">
+                <div class="menu-wrapper">
+                <input type="checkbox" id="menu-toggle" hidden>
+                <label class="menu-icon" for="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                    <div class="overlay"></div>
+                    <nav class="menu">
+                        <ul>
+                            <li><a class="hover" href="#school"><img src="image/humburger_school_info_before.webp" style="width:70.69%; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="#dorm"><img src="image/hamburger_dorm_info_before.webp" style="width:60%; height: auto;" alt=""></a></li>
+                            <li><img src="image/hamburger_student_info.webp" style="width:69.06%; height: auto;" alt=""></li>
+                            <li><a class="hover" href="frave.html"><img src="image/hamburger_student_frave_before.webp" style="width:69.24%; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="libra.html"><img src="image/hamburger_student_libra_before.webp" style="width:60.31%; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="nikameka.html"><img src="image/hamburger_student_nikameka_before.webp" style="width:68.52%; height: auto;" alt=""></a></li>
+                        </ul>
+                    </nav>
+                </div>
+                </header>
+
 
 <div class="side">
     <img src="image/yoko_red.webp" width="63" height="198" alt="side_red"> 
@@ -666,7 +758,41 @@ footer{
     </div>
     
     </main>
+
+</div>
+</div>
+
+
+<script src="js/aos/aos.js"></script>
+
+<script>
+window.addEventListener("load", () => {
+    const loading = document.getElementById("loading");
+    const img1 = document.getElementById("loading-img-1");
+    const img2 = document.getElementById("loading-img-2");
+    const mainContent = document.getElementById("main-content");
+
+    setTimeout(() => {
+        img1.classList.remove("is-active");
+        img2.classList.add("is-active");
+    }, 500);
+
+    setTimeout(() => {
+        loading.classList.add("is-done");
+        mainContent.classList.add("is-show");
+
+        if (window.AOS) {
+            AOS.init({
+                once: true
+            });
+        }
+    }, 1500);
+});
+</script>
+
 </body>
+
+
 
 <script>
 const modal = document.getElementById("modal");
