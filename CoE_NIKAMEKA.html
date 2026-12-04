@@ -6,6 +6,8 @@
     <title>College_of_Elite_FLAVE</title>
     <link rel="icon" href="image/CoE_logo_favicon.webp" type="image/webp" sizes="32x32">
     <link rel="stylesheet" href="style_header.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
 
     <script>
   (function(d) {
@@ -19,13 +21,13 @@
 </script>
 
     <style>
-
+        
         body{
             background-color: black;
 
         }
-
-        *{
+        
+        main  *{
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -51,7 +53,7 @@ font-style: normal;
             width: 100vw;
             background-color: #EAEAEA;
 
-            background-image: url(image/killting_illust.webp);
+             background-image: url(image/killting_illust.webp);
         background-repeat: repeat;
         background-size: 40%;
         background-attachment: fixed;
@@ -225,14 +227,18 @@ font-style: normal;
     justify-content: center;
 }
 
-.chara:nth-child(3n + 2) {
-  transform: translateY(30%);
+.chara_AOS:nth-child(3n + 2) {
+    transform: translateY(30%);
 }
 
-.chara{
+.chara {
     text-align: center;
     position: relative;
     margin-top: 10%;
+}
+
+.chara_AOS {
+    text-align: center;
 }
 
 .chara p{
@@ -259,15 +265,6 @@ font-style: normal;
     transition-delay: 0s;
 }
 
-        .chara:last-child:nth-child(3n + 2) {
-  grid-column: 3;
-}
-
-.chara:last-child:nth-child(3n + 2) {
-  transform: translateY(0);
-}
-
-
 .chara .ura {
     position: absolute;
     top: 0;
@@ -284,6 +281,11 @@ font-style: normal;
 .chara:hover .ura {
     opacity: 1;
     transition-delay: 0s;
+}
+
+.chara_AOS:last-child:nth-child(3n + 2) {
+    grid-column: 3;
+    transform: translateY(0);
 }
 
 .student_list{
@@ -351,7 +353,7 @@ footer{
 
         @media screen and (min-width:769px) {
 
-    main{
+main{
         width: 500px;
         margin: 0 auto;
         position: relative; 
@@ -408,6 +410,10 @@ footer{
 }
 footer {
     height:300px;
+}
+
+.side{
+    display: none;
 }
 
 
@@ -491,6 +497,7 @@ footer {
 .king_chara img {
     cursor: pointer;
 }
+
 .loading {
     position: fixed;
     inset: 0;
@@ -536,35 +543,55 @@ footer {
     opacity: 1;
 }
 
+
+[data-aos="fade-up"] {
+    transition-duration: 1200ms!important;
+}
+
+[data-aos="fade"] {
+    transition-duration: 1200ms!important;
+}
+
+.s_hover img{
+    transition: transform .6s ease;
+}
+
+.s_hover:hover img{
+    transform: scale(1.1);
+}
+
     </style>
 </head>
 <body>
 
-        <div id="loading" class="loading">
-                <div class="loading-images">
-                    <img src="image/loading_before.webp" alt="" class="loading-img is-active" id="loading-img-1">
-                    <img src="image/loading_after.webp" alt="" class="loading-img" id="loading-img-2">
-                </div>
-            </div>
-        
-        <div id="main-content" class="main-content">
+    <div id="loading" class="loading">
+        <div class="loading-images">
+            <img src="image/loading_before.webp" alt="" class="loading-img is-active" id="loading-img-1">
+            <img src="image/loading_after.webp" alt="" class="loading-img" id="loading-img-2">
+        </div>
+    </div>
 
-                <div class="pc">
-                        <div class="nav">
-                                <nav data-aos="fade-right" data-aos-delay="2900" data-aos-duration="2000" class="side_menu">
-                                    <ul>
-                                        <li><a class="hover" href="#school"><img src="image/humburger_school_info_before.webp" style="width:150px; height: auto;" alt=""></a></li>
-                                        <li><a class="hover" href="#dorm"><img src="image/hamburger_dorm_info_before.webp" style="width:120px; height: auto;" alt=""></a></li>
-                                        <li><img src="image/hamburger_student_info.webp" style="width:150px; height: auto;" alt=""></li>
-                                        <li><a class="hover" href="CoE_FRAVE.html"><img src="image/hamburger_student_frave_before.webp" style="width:150px; height: auto;" alt=""></a></li>
-                                        <li><a class="hover" href="CoE_LIBRA.html"><img src="image/hamburger_student_libra_before.webp" style="width:145px; height: auto;" alt=""></a></li>
-                                        <li><a class="hover" href="CoE_NIKAMEKA.html"><img src="image/hamburger_student_nikameka_before.webp" style="width:149px; height: auto;" alt=""></a></li>
-                                    </ul>
-                                    <img class="hum_me" src="image/hamburger_object.webp" style="width: 200px; height: auto">
-                                </nav>
-                            </div>
-    
+<div id="main-content" class="main-content">
+
+
+        <div class="pc">
+                <div class="nav"> <!-- PC表示時のサイドメニュー -->
+                    <nav data-aos="fade-right" data-aos-delay="2900" data-aos-duration="2000" class="side_menu">
+                        <ul>
+                            <li><a class="hover" href="index.html#school"><img src="image/humburger_school_info_before.webp" style="width:150px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="index.html#dorm"><img src="image/hamburger_dorm_info_before.webp" style="width:120px; height: auto;" alt=""></a></li>
+                            <li><img src="image/hamburger_student_info.webp" style="width:150px; height: auto;" alt=""></li>
+                            <li><a class="hover" href="CoE_FRAVE.html"><img src="image/hamburger_student_frave_before.webp" style="width:150px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="CoE_LIBRA.html"><img src="image/hamburger_student_libra_before.webp" style="width:145px; height: auto;" alt=""></a></li>
+                            <li><a class="hover" href="CoE_NIKAMEKA.html"><img src="image/hamburger_student_nikameka_before.webp" style="width:149px; height: auto;" alt=""></a></li>
+                        </ul>
+                        <img class="hum_me" src="image/hamburger_object.webp" style="width: 200px; height: auto">
+                    </nav>
+                </div>
+                
+
     <main>
+
 
             <header>
                     <img src="image/header_rogo_text.webp" style="width:37%; height: auto;" alt="">
@@ -588,7 +615,7 @@ footer {
                     </nav>
                 </div>
                 </header>
-        
+
 
 <div class="side">
     <img src="image/yoko_green.webp" width="63" height="198" alt="side_green"> 
@@ -597,52 +624,52 @@ footer {
 
 
 <div class="ryo_choice_top">
-    <div class="ryo_one">
-            <img src="image/FRAVE_top_icon.webp" width="34" height="95" alt="frave_icon">
+    <div class="ryo_one" data-aos="fade-up" data-aos-delay="100"> 
+        <img src="image/FRAVE_top_icon.webp" width="34" height="95" alt="frave_icon">
         <h2>〜フレイヴ寮〜</h2>
-        <a href="CoE_FRAVE.html"><img src="image/frave_student_icon.webp" width="732" height="192" alt="FRAVE_student_icon"></a>
+        <a href="CoE_FRAVE.html" class="s_hover"><img src="image/frave_student_icon.webp" width="732" height="192" alt="frave_student_icon"></a>
     </div>
-    <div class="ryo_one">
+    <div class="ryo_one" data-aos="fade-up" data-aos-delay="200"> 
         <img src="image/LIBRA_top_icon.webp" width="34" height="95" alt="LIBRA_icon">
         <h2>〜リブラ寮〜</h2>
-        <a href="CoE_LIBRA.html"><img src="image/libra_student_icon.webp" width="732" height="192" alt="libra_student_icon"></a>
+        <a href="CoE_LIBRA.html" class="s_hover"><img src="image/libra_student_icon.webp" width="732" height="192" alt="libra_student_icon"></a>
     </div>
-    <div class="ryo_one">
+    <div class="ryo_one"  data-aos="fade-up" data-aos-delay="300"> 
         <img src="image/NIKAMEKA_top_icon.webp" width="34" height="95" alt="nikameka_icon">
         <h2>〜二カメカ寮〜</h2>
-        <a href="CoE_NIKAMEKA.html"><img src="image/nikameka_student_icon.webp" width="732" height="192" alt="nikameka_student_icon"></a>
+        <a href="CoE_NIKAMEKA.html" class="s_hover"><img src="image/nikameka_student_icon.webp" width="732" height="192" alt="nikameka_student_icon"></a>
     </div>
 </div>
 
 <div class="ryo_top">
-    <div class="ryo_top_logo">
+    <div class="ryo_top_logo" data-aos="fade-up" data-aos-delay="1000">
         <img src="image/nikameka_green_logo_shadow.webp" width="312" height="312" alt="ryo_logo">
         <img src="image/nikameka_logo_shadow.webp" width="582" height="231" alt="ryo_name">
     </div>
-    <p>魔法と技術、そして人の手によって<br>
+    <p data-aos="fade" data-aos-delay="1500">魔法と技術、そして人の手によって<br>
             生み出される「技巧」を尊ぶ寮。<br>
             想像を現実へと変えるための、<br>
             手と知恵による技術で<br>
             世界に形に与えるのが彼らの流儀である。<br>
             </p>
 
-    <img class="ryo_top_logo_line" src="image/nikameka_icon_line.webp" width="474" height="630" alt="LIBRA_icon_line">
+    <img data-aos="fade" data-aos-delay="1700" class="ryo_top_logo_line" src="image/nikameka_icon_line.webp" width="474" height="630" alt="LIBRA_icon_line">
 </div>
 
 
 
 
-<div class="student_list">
+<div class="student_list" data-aos="fade-up" data-aos-delay="0">
 
 <div class="king">
 
-    <div class="king_chara">
+    <div class="king_chara" data-aos="fade-up" data-aos-delay="100">
         <img src="image/card/F44_3x.webp" alt="F44">
         <img class="ura" src="image/card/F44-ura_3x.webp" alt="F44-ura">
         <p>ウィンクルム</p>
     </div>
 
-    <div class="king_chara">
+    <div class="king_chara" data-aos="fade-up" data-aos-delay="300">
         <img src="image/card/F45_3x.webp" alt="F45">
         <img class="ura" src="image/card/F45-ura_3x.webp" alt="F45-ura">
         <p>ンゾーラ・ファルゴー</p>
@@ -651,91 +678,142 @@ footer {
 </div>
 
 <div class="chara_list">
-        <div class="chara">
-                <img src="image/card/F46_3x.webp" width="133" height="272" alt="F46">
-                <img class="ura" src="image/card/F46-ura_3x.webp" width="133" height="272" alt="F46-ura">
-                <p>ギフト</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F47_3x.webp" width="133" height="272" alt="F47">
-                <img class="ura" src="image/card/F47-ura_3x.webp" width="133" height="272" alt="F47-ura">
-                <p>スズ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F48_3x.webp" width="133" height="272" alt="F48">
-                <img class="ura" src="image/card/F48-ura_3x.webp" width="133" height="272" alt="F48-ura">
-                <p>レイ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F49_3x.webp" width="133" height="272" alt="F49">
-                <img class="ura" src="image/card/F49-ura_3x.webp" width="133" height="272" alt="F49-ura">
-                <p><span class="en">NAO</span></p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F50_3x.webp" width="133" height="272" alt="F50">
-                <img class="ura" src="image/card/F50-ura_3x.webp" width="133" height="272" alt="F50-ura">
-                <p>箱宮まよゐ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F51_3x.webp" width="133" height="272" alt="F51">
-                <img class="ura" src="image/card/F51-ura_3x.webp" width="133" height="272" alt="F51-ura">
-                <p>ハナ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F52_3x.webp" width="133" height="272" alt="F52">
-                <img class="ura" src="image/card/F52-ura_3x.webp" width="133" height="272" alt="F52-ura">
-                <p>セス・レマテ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F53_3x.webp" width="133" height="272" alt="F53">
-                <img class="ura" src="image/card/F53-ura_3x.webp" width="133" height="272" alt="F53-ura">
-                <p>幻間なはて</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F54_3x.webp" width="133" height="272" alt="F54">
-                <img class="ura" src="image/card/F54-ura_3x.webp" width="133" height="272" alt="F54-ura">
-                <p>オートマ・カイリ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F55_3x.webp" width="133" height="272" alt="F55">
-                <img class="ura" src="image/card/F55-ura_3x.webp" width="133" height="272" alt="F55-ura">
-                <p>クレア</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F56_3x.webp" width="133" height="272" alt="F56">
-                <img class="ura" src="image/card/F56-ura_3x.webp" width="133" height="272" alt="F56-ura">
-                <p>レベン・エルディ</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F57_3x.webp" width="133" height="272" alt="F57">
-                <img class="ura" src="image/card/F57-ura_3x.webp" width="133" height="272" alt="F57-ura">
-                <p>クアン</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F58_3x.webp" width="133" height="272" alt="F58">
-                <img class="ura" src="image/card/F58-ura_3x.webp" width="133" height="272" alt="F58-ura">
-                <p>レオール・カ・メーン</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F59_3x.webp" width="133" height="272" alt="F59">
-                <img class="ura" src="image/card/F59-ura_3x.webp" width="133" height="272" alt="F59-ura">
-                <p>カイル・ルミドット</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F60_3x.webp" width="133" height="272" alt="F60">
-                <img class="ura" src="image/card/F60-ura_3x.webp" width="133" height="272" alt="F60-ura">
-                <p><span class="en">Pomp Explosion</span></p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F61_3x.webp" width="133" height="272" alt="F61">
-                <img class="ura" src="image/card/F61-ura_3x.webp" width="133" height="272" alt="F61-ura">
-                <p>アビー・グリーン</p>
-            </div>
-            <div class="chara">
-                <img src="image/card/F62_3x.webp" width="133" height="272" alt="F62">
-                <img class="ura" src="image/card/F62-ura_3x.webp" width="133" height="272" alt="F62-ura">
-                <p>ひやむぎ</p>
-            </div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F46_3x.webp" width="133" height="272" alt="F46">
+    <img class="ura" src="image/card/F46-ura_3x.webp" width="133" height="272" alt="F46-ura">
+    <p>ギフト</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F47_3x.webp" width="133" height="272" alt="F47">
+    <img class="ura" src="image/card/F47-ura_3x.webp" width="133" height="272" alt="F47-ura">
+    <p>スズ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F48_3x.webp" width="133" height="272" alt="F48">
+    <img class="ura" src="image/card/F48-ura_3x.webp" width="133" height="272" alt="F48-ura">
+    <p>レイ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F49_3x.webp" width="133" height="272" alt="F49">
+    <img class="ura" src="image/card/F49-ura_3x.webp" width="133" height="272" alt="F49-ura">
+    <p><span class="en">NAO</span></p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F50_3x.webp" width="133" height="272" alt="F50">
+    <img class="ura" src="image/card/F50-ura_3x.webp" width="133" height="272" alt="F50-ura">
+    <p>箱宮まよゐ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F51_3x.webp" width="133" height="272" alt="F51">
+    <img class="ura" src="image/card/F51-ura_3x.webp" width="133" height="272" alt="F51-ura">
+    <p>ハナ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F52_3x.webp" width="133" height="272" alt="F52">
+    <img class="ura" src="image/card/F52-ura_3x.webp" width="133" height="272" alt="F52-ura">
+    <p>セス・レマテ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F53_3x.webp" width="133" height="272" alt="F53">
+    <img class="ura" src="image/card/F53-ura_3x.webp" width="133" height="272" alt="F53-ura">
+    <p>幻間なはて</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F54_3x.webp" width="133" height="272" alt="F54">
+    <img class="ura" src="image/card/F54-ura_3x.webp" width="133" height="272" alt="F54-ura">
+    <p>オートマ・カイリ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F55_3x.webp" width="133" height="272" alt="F55">
+    <img class="ura" src="image/card/F55-ura_3x.webp" width="133" height="272" alt="F55-ura">
+    <p>クレア</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F56_3x.webp" width="133" height="272" alt="F56">
+    <img class="ura" src="image/card/F56-ura_3x.webp" width="133" height="272" alt="F56-ura">
+    <p>レベン・エルディ</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F57_3x.webp" width="133" height="272" alt="F57">
+    <img class="ura" src="image/card/F57-ura_3x.webp" width="133" height="272" alt="F57-ura">
+    <p>クアン</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F58_3x.webp" width="133" height="272" alt="F58">
+    <img class="ura" src="image/card/F58-ura_3x.webp" width="133" height="272" alt="F58-ura">
+    <p>レオール・カ・メーン</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F59_3x.webp" width="133" height="272" alt="F59">
+    <img class="ura" src="image/card/F59-ura_3x.webp" width="133" height="272" alt="F59-ura">
+    <p>カイル・ルミドット</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F60_3x.webp" width="133" height="272" alt="F60">
+    <img class="ura" src="image/card/F60-ura_3x.webp" width="133" height="272" alt="F60-ura">
+    <p><span class="en">Pomp Explosion</span></p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F61_3x.webp" width="133" height="272" alt="F61">
+    <img class="ura" src="image/card/F61-ura_3x.webp" width="133" height="272" alt="F61-ura">
+    <p>アビー・グリーン</p>
+</div>
+</div>
+
+<div class="chara_AOS">
+<div class="chara" data-aos="fade-up">
+    <img src="image/card/F62_3x.webp" width="133" height="272" alt="F62">
+    <img class="ura" src="image/card/F62-ura_3x.webp" width="133" height="272" alt="F62-ura">
+    <p>ひやむぎ</p>
+</div>
+</div>
 
 </div>
 
@@ -744,20 +822,20 @@ footer {
 <div class="choise_under">
 
     <div class="ryo_choice_under">
-     <a href="CoE_FRAVE.html"><img src="image/frave_student_icon.webp" width="732" height="192" alt="frave_student_icon"></a>
-    <a href="CoE_LIBRA.html"><img src="image/libra_student_icon.webp" width="732" height="192" alt="libra_student_icon"></a>
-    <a href="CoE_NIKAMEKA.html"><img src="image/nikameka_student_icon.webp" width="732" height="192" alt="nikameka_student_icon"></a>
+    <a href="CoE_FRAVE.html" class="s_hover" data-aos="fade-up" data-aos-delay="00"><img src="image/frave_student_icon.webp" width="732" height="192" alt="frave_student_icon"></a>
+    <a href="CoE_LIBRA.html" class="s_hover" data-aos="fade-up" data-aos-delay="100"><img src="image/libra_student_icon.webp" width="732" height="192" alt="libra_student_icon"></a>
+    <a href="CoE_NIKAMEKA.html" class="s_hover" data-aos="fade-up" data-aos-delay="200"><img src="image/nikameka_student_icon.webp" width="732" height="192" alt="nikameka_student_icon"></a>
     </div>
 
-    <a class="top_button" href="index.html"><img src="image/TOP_button.webp" width="333" height="117" alt="top_icon"></a>
+   <a class="top_button s_hover" href="index.html" data-aos="fade" data-aos-delay="400"><img src="image/TOP_button.webp" width="333" height="117" alt="top_icon"></a>
 
 </div>
 
-<img class="copy_light" src="image/copy_light.webp" width="648" height="98" alt="copy_light">
+<img class="copy_light" src="image/copy_light.webp" data-aos="fade" data-aos-delay="400" width="648" height="98" alt="copy_light">
 
 <footer>
-    <a href="https://x.com/Zokei_CE"><img src="image/x_icon.webp" width="720" height="156" alt="x_logo"></a>
-    <a href="https://www.instagram.com/zokei_ce/"><img src="image/insta_icon.webp" width="720" height="156" alt="x_logo"></a>
+    <a href="https://x.com/Zokei_CE" class="s_hover" ><img src="image/x_icon.webp" width="720" height="156" alt="x_logo"></a>
+    <a href="https://www.instagram.com/zokei_ce/" class="s_hover" ><img src="image/insta_icon.webp" width="720" height="156" alt="x_logo"></a>
 </footer>
 
 
@@ -775,6 +853,8 @@ footer {
     </main>
 
 </div>
+</div>
+
 
 <script src="js/aos/aos.js"></script>
 
@@ -803,8 +883,9 @@ window.addEventListener("load", () => {
 });
 </script>
 
-
 </body>
+
+
 
 <script>
 const modal = document.getElementById("modal");
@@ -852,5 +933,19 @@ document.addEventListener("keydown", (e) => {
         closeModal();
     }
 });
+
+document.querySelectorAll(".chara_AOS").forEach((element, index) => {
+    const chara = element.querySelector(".chara");
+
+    if (chara) {
+        const order = [0, 2, 1][index % 3];
+        const row = Math.floor(index / 3);
+
+        const delay = (row * 3 + order) * 50;
+
+        chara.setAttribute("data-aos-delay", delay);
+    }
+});
+
 </script>
 </html>
