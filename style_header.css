@@ -159,15 +159,17 @@ span{
     transform: scale(1.1);
 }
 
+/*
+
 @media screen and (min-width:769px){
     .pc{
     display: flex;
-    } /*side_menuとmainをdivで括ってます*/
+    } 
     main{
-        right: -14%; /*右寄り*/
+        right: -14%;
     }
 
-    /*ハンバーガーメニューの非表示とサイドメニューの表示*/
+
     .menu-wrapper{
     display: none !important;
     } 
@@ -189,7 +191,7 @@ span{
 }
 }
 
-/*一定サイズ以上で中央寄り*/
+
 @media screen and (min-width:1080px){
     main{
         right: 0;
@@ -209,3 +211,5 @@ span{
     z-index: -1;
 }
 }
+
+*/
